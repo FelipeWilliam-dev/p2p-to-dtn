@@ -1,5 +1,5 @@
-# Cenário Cadeia: apenas contactos adjacentes (A↔B↔C↔D)
+# Cenário Esparso: poucos contactos, janelas curtas
 # Formato: t_start, t_end, nodeA, nodeB
-2.0, 4.0, 1, 2
-4.0, 6.0, 2, 3
-6.0, 8.0, 3, 4
+2.0, 3.0, 1, 2
+5.0, 6.0, 2, 3
+8.0, 9.0, 3, 4
