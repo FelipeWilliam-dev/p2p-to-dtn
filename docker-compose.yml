@@ -1,0 +1,57 @@
+services:
+  node1:
+    build: .
+    container_name: node1
+    command: python dtn_node.py --id 1 --port 5001 --mgmt 6001 --hosts hosts.txt --contacts contacts.txt
+    ports:
+      - "5001:5001"
+      - "6001:6001"
+    volumes:
+      - ./hosts.txt:/app/hosts.txt
+      - ./contacts.txt:/app/contacts.txt
+      - ./logs:/app/logs   # para guardar logs das entregas, transmissões, injecções
+    networks:
+      - dtn_net
+  node2:
+    build: .
+    container_name: node2
+    command: python dtn_node.py --id 2 --port 5002 --mgmt 6002 --hosts hosts.txt --contacts contacts.txt
+    ports:
+      - "5002:5002"
+      - "6002:6002"
+    volumes:
+      - ./hosts.txt:/app/hosts.txt
+      - ./contacts.txt:/app/contacts.txt
+      - ./logs:/app/logs
+    networks:
+      - dtn_net
+  node3:
+    build: .
+    container_name: node3
+    command: python dtn_node.py --id 3 --port 5003 --mgmt 6003 --hosts hosts.txt --contacts contacts.txt
+    ports:
+      - "5003:5003"
+      - "6003:6003"
+    volumes:
+      - ./hosts.txt:/app/hosts.txt
+      - ./contacts.txt:/app/contacts.txt
+      - ./logs:/app/logs
+    networks:
+      - dtn_net
+  node4:
+    build: .
+    container_name: node4
+    command: python dtn_node.py --id 4 --port 5004 --mgmt 6004 --hosts hosts.txt --contacts contacts.txt
+    ports:
+      - "5004:5004"
+      - "6004:6004"
+    volumes:
+      - ./hosts.txt:/app/hosts.txt
+      - ./contacts.txt:/app/contacts.txt
+      - ./logs:/app/logs
+    networks:
+      - dtn_net
+
+networks:
+  dtn_net:
+    driver: bridge
